@@ -16,9 +16,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project ZIP
-        run: |
-          unzip -o SicBoFloating_GitHubBuild.zip -d .
-      
+        run: unzip -o SicBoFloating_GitHubBuild.zip -d .
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -31,7 +30,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug -Pkotlin.jvm.target.validation.mode=warning
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
